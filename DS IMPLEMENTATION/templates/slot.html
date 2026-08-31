@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Slot Allocation</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 12px;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        input,
+        select {
+            width: 250px;
+        }
+
+        button {
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .allocate {
+            background: #2563eb;
+        }
+
+        .reserve {
+            background: #f59e0b;
+        }
+
+        .cancel {
+            background: #ef4444;
+        }
+
+        .slots {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .slot {
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #22c55e;
+        }
+
+        .occupied {
+            background: #ef4444;
+        }
+
+        .reserved {
+            background: #f59e0b;
+        }
+
+        .normal {
+            border: 3px solid #2563eb;
+        }
+
+        .ev {
+            border: 3px solid #8b5cf6;
+        }
+
+        .accessible {
+            border: 3px solid #0ea5e9;
+        }
+
+        .message {
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #2563eb;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="container">
+
+    <h1>🚗 Slot Allocation & Tracking</h1>
+
+
+    <!-- FLASH MESSAGE -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ALLOCATION FORM -->
+
+    <div class="form-box">
+
+        <h2>Allocate or Reserve Slot</h2>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="vehicle_no"
+                placeholder="Enter Vehicle Number"
+                required
+            >
+
+            <select name="vehicle_type">
+
+                <option value="Normal">
+                    Normal Vehicle
+                </option>
+
+                <option value="EV">
+                    EV Vehicle
+                </option>
+
+                <option value="Accessible">
+                    Accessible Vehicle
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                formaction="/allocate"
+                class="allocate"
+            >
+
+                Allocate
+
+            </button>
+
+            <button
+                type="submit"
+                formaction="/reserve"
+                class="reserve"
+            >
+
+                Reserve
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- CANCEL BOOKING -->
+
+    <div class="form-box">
+
+        <h2>Cancel Booking</h2>
+
+        <form
+            method="POST"
+            action="/cancel"
+        >
+
+            <input
+                type="text"
+                name="vehicle_no"
+                placeholder="Enter Vehicle Number"
+                required
+            >
+
+            <button
+                type="submit"
+                class="cancel"
+            >
+
+                Cancel Booking
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- LEGEND -->
+
+    <div class="legend">
+
+        <div>
+            🟢 Available
+        </div>
+
+        <div>
+            🔴 Occupied
+        </div>
+
+        <div>
+            🟡 Reserved
+        </div>
+
+    </div>
+
+
+    <!-- SLOT DISPLAY -->
+
+    <div class="slots">
+
+        {% for slot, data in slot_status.items() %}
+
+            <div class="
+                slot
+                {{ data.status.lower() }}
+                {{ data.category.lower() }}
+            ">
+
+                {{ slot }}
+
+                <br>
+
+                {{ data.category }}
+
+                <br>
+
+                {{ data.status }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <br>
+
+    <center>
+
+    <a href="/dashboard">
+        Back to Dashboard
+    </a>
+
+    |
+
+    <a href="/bookings">
+        View All Bookings
+    </a>
+
+    |
+
+    <a href="/history">
+        Booking History
+    </a>
+
+</center>
+
+</div>
+
+</body>
+</html>

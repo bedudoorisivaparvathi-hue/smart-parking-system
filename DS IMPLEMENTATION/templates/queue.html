@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Module 2 - Vehicle Queue Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .form-box {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 5px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input, select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            border: none;
+            color: white;
+            background: #2563eb;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: #f59e0b;
+        }
+
+        .message {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .queue-count {
+            text-align: center;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+        }
+
+        .front {
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .parking-map {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 500px;
+            margin: 25px auto;
+        }
+
+        .slot {
+            padding: 15px 5px;
+            text-align: center;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #22c55e;
+        }
+
+        .occupied {
+            background: #ef4444;
+        }
+
+        .reserved {
+            background: #f59e0b;
+        }
+
+        .status-text {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .links a {
+            text-decoration: none;
+            margin: 10px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+<div class="dashboard">
+
+    <h1>🚗 Module 2</h1>
+
+    <h2>Vehicle Queue Management & Navigation</h2>
+
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ADD VEHICLE -->
+
+    <div class="form-box">
+
+        <form action="/enqueue" method="POST">
+
+            <input
+                type="text"
+                name="vehicle_no"
+                placeholder="Enter Vehicle Number"
+                required
+            >
+
+            <select name="vehicle_type">
+
+                <option value="Normal">
+                    Normal
+                </option>
+
+                <option value="EV">
+                    EV
+                </option>
+
+                <option value="Accessible">
+                    Accessible
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Add Vehicle
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- QUEUE -->
+
+    <h2>Current Vehicle Queue</h2>
+
+    <div class="queue-count">
+
+        Queue Size: {{ queue_size }}
+
+    </div>
+
+
+    {% if queue %}
+
+        <table>
+
+            <tr>
+                <th>Position</th>
+                <th>Vehicle Number</th>
+                <th>Vehicle Type</th>
+                <th>Status</th>
+            </tr>
+
+            {% for vehicle in queue %}
+
+            <tr>
+
+                <td>
+
+                    {% if loop.first %}
+
+                        <span class="front">
+                            FRONT → {{ loop.index }}
+                        </span>
+
+                    {% else %}
+
+                        {{ loop.index }}
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    {{ vehicle.vehicle_no }}
+                </td>
+
+                <td>
+                    {{ vehicle.vehicle_type }}
+                </td>
+
+                <td>
+                    Waiting
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+
+        <div style="text-align:center;">
+
+            <form action="/dequeue" method="POST">
+
+                <button
+                    type="submit"
+                    class="remove-btn"
+                >
+
+                    Process First Vehicle
+
+                </button>
+
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            Queue is Empty
+
+        </div>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- PARKING MAP -->
+
+    <h2>🗺 Dynamic Parking Map</h2>
+
+    <div class="parking-map">
+
+        {% for slot, data in slot_status.items() %}
+
+    <div class="slot
+        {% if data.status == 'Occupied' %}
+            occupied
+        {% elif data.status == 'Reserved' %}
+            reserved
+        {% else %}
+            available
+        {% endif %}
+    ">
+
+        {{ slot }}
+
+        <div class="status-text">
+
+            {{ data.category }}
+
+            <br>
+
+            {% if data.status == "Occupied" %}
+
+                🔴 Occupied
+
+            {% elif data.status == "Reserved" %}
+
+                🟡 Reserved
+
+            {% else %}
+
+                🟢 Available
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+    </div>
+
+
+    <div class="links">
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        |
+
+        <a href="/slots">
+            Slot Allocation
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

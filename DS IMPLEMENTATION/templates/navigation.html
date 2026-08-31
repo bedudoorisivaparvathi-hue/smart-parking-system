@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Navigation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #111827;
+        }
+
+        .vehicle {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px;
+        }
+
+        .slot {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        .path {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 30px 0;
+        }
+
+        .node {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="container">
+
+    <h1>🗺 Smart Parking Navigation</h1>
+
+    <div class="vehicle">
+
+        <b>Vehicle Number:</b>
+
+        {{ vehicle_no }}
+
+    </div>
+
+
+    <div class="slot">
+
+        Allocated Slot: {{ slot }}
+
+    </div>
+
+
+    <h2>BFS Shortest Path</h2>
+
+
+    <div class="path">
+
+        {% for node in path %}
+
+            <div class="node">
+
+                {{ node }}
+
+            </div>
+
+
+            {% if not loop.last %}
+
+                <div class="arrow">
+
+                    →
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+
+    <p>
+
+        Vehicle successfully allocated using
+        Queue + Slot Allocation + BFS Navigation.
+
+    </p>
+
+
+    <a href="/queue">
+
+        Back to Queue
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

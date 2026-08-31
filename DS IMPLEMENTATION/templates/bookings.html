@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Current Bookings</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #111827;
+    }
+
+    .info {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th,
+    td {
+        border: 1px solid #d1d5db;
+        padding: 12px;
+        text-align: center;
+    }
+
+    th {
+        background: #111827;
+        color: white;
+    }
+
+    .occupied {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .reserved {
+        color: #d97706;
+        font-weight: bold;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 30px;
+        color: #6b7280;
+    }
+
+    .back {
+        display: block;
+        width: fit-content;
+        margin: 30px auto 0;
+        text-decoration: none;
+        background: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 7px;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="container">
+
+```
+<h1>📋 Current Bookings</h1>
+
+<p class="info">
+    Currently Occupied and Reserved Parking Slots
+</p>
+
+
+{% if bookings %}
+
+    <table>
+
+        <tr>
+
+            <th>Vehicle Number</th>
+
+            <th>Vehicle Type</th>
+
+            <th>Slot</th>
+
+            <th>Status</th>
+
+        </tr>
+
+
+        {% for booking in bookings %}
+
+        <tr>
+
+            <td>
+                {{ booking[0] }}
+            </td>
+
+            <td>
+                {{ booking[1] }}
+            </td>
+
+            <td>
+                {{ booking[2] }}
+            </td>
+
+            <td>
+
+                {% if booking[3] == "Occupied" %}
+
+                    <span class="occupied">
+                        🔴 Occupied
+                    </span>
+
+                {% elif booking[3] == "Reserved" %}
+
+                    <span class="reserved">
+                        🟡 Reserved
+                    </span>
+
+                {% else %}
+
+                    {{ booking[3] }}
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+{% else %}
+
+    <div class="empty">
+
+        No current bookings available.
+
+    </div>
+
+{% endif %}
+
+
+<a href="/dashboard" class="back">
+
+    ← Back to Dashboard
+
+</a>
+```
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Slot Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #111827;
+        }
+
+        .form-box {
+            margin: 30px 0;
+        }
+
+        select,
+        button {
+            padding: 12px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+
+        select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            background: #dbeafe;
+        }
+
+        .slot {
+            font-size: 30px;
+            font-weight: bold;
+            color: #166534;
+            margin: 15px;
+        }
+
+        .no-slot {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/prediction">🤖 AI Prediction</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+
+<div class="container">
+
+    <h1>🤖 AI-Based Slot Prediction</h1>
+
+    <p>
+        Select your vehicle type to predict the best
+        available parking slot.
+    </p>
+
+
+    <div class="form-box">
+
+        <form method="POST">
+
+            <select name="vehicle_type">
+
+                <option value="Normal">
+                    Normal Vehicle
+                </option>
+
+                <option value="EV">
+                    EV Vehicle
+                </option>
+
+                <option value="Accessible">
+                    Accessible Vehicle
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Predict Best Slot
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if result %}
+
+        <div class="result">
+
+            <h2>Prediction Result</h2>
+
+            {% if result.slot %}
+
+                <p>
+                    Vehicle Type:
+                    <b>{{ result.vehicle_type }}</b>
+                </p>
+
+                <div class="slot">
+
+                    🅿️ {{ result.slot }}
+
+                </div>
+
+                <p>
+
+                    🤖 {{ result.prediction }}
+
+                </p>
+
+            {% else %}
+
+                <p class="no-slot">
+
+                    ❌ {{ result.prediction }}
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/dashboard" class="back">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Smart Parking Dashboard</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+```
+<h1>🚗 Smart Parking Dashboard</h1>
+<a href="/logout">
+
+    <button class="menu-btn">
+
+        🚪 Logout
+
+    </button>
+
+</a>
+
+<!-- Parking Statistics -->
+
+<div class="card">
+
+    <h2>Total Slots</h2>
+
+    <h3>
+        {{ total_slots }}
+    </h3>
+
+</div>
+
+
+<div class="card">
+
+    <h2>Available Slots</h2>
+
+    <h3>
+        {{ available }}
+    </h3>
+
+</div>
+
+
+<div class="card">
+
+    <h2>Occupied Slots</h2>
+
+    <h3>
+        {{ occupied }}
+    </h3>
+
+</div>
+
+
+<div class="card">
+
+    <h2>Reserved Slots</h2>
+
+    <h3>
+        {{ reserved }}
+    </h3>
+
+</div>
+
+
+<!-- Queue Count -->
+
+<div class="card">
+
+    <h2>Vehicles in Queue</h2>
+
+    <h3>
+        {{ queue_count }}
+    </h3>
+
+</div>
+
+
+<br><br>
+
+
+<!-- Module 1 -->
+
+<a href="/slots">
+
+    <button class="menu-btn">
+
+        Module 1 - Slot Allocation
+
+    </button>
+
+</a>
+
+
+<!-- Module 2 -->
+
+<a href="/queue">
+
+    <button class="menu-btn">
+
+        Module 2 - Vehicle Queue Management & Navigation to Slot
+
+    </button>
+
+</a>
+
+
+<!-- Current Bookings -->
+
+<a href="/bookings">
+
+    <button class="menu-btn">
+
+        📋 View Current Bookings
+
+    </button>
+
+</a>
+
+
+<!-- Booking History -->
+
+<a href="/history">
+
+    <button class="menu-btn">
+
+        📜 Booking History
+
+    </button>
+
+</a>
+```
+
+</div>
+
+</body>
+
+</html>
+<!-- AI SLOT PREDICTION -->
+
+<a href="/prediction">
+
+    <button class="menu-btn">
+
+        🤖 AI Slot Prediction
+
+    </button>
+
+</a>

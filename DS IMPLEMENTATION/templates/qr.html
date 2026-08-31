@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Booking QR</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        img {
+            width: 250px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/slots">🅿️ Slot Allocation</a>
+
+    <a href="/queue">🚗 Queue & Navigation</a>
+
+    <a href="/bookings">📋 Current Bookings</a>
+
+    <a href="/history">📜 History</a>
+
+    <a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="box">
+
+    <h1>Booking Successful 🎉</h1>
+
+    <h3>
+        Vehicle: {{ vehicle_no }}
+    </h3>
+
+    <p>
+        Slot:
+        <b>{{ booking.slot }}</b>
+    </p>
+
+    <p>
+        Vehicle Type:
+        <b>{{ booking.vehicle_type }}</b>
+    </p>
+
+    <p>
+        Status:
+        <b>{{ booking.status }}</b>
+    </p>
+
+
+    <img
+        src="data:image/png;base64,{{ qr_image }}"
+    >
+
+
+    <br><br>
+
+    <a href="/slots">
+
+        Back to Parking Slots
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
